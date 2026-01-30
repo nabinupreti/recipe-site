@@ -1,17 +1,98 @@
-# React + Vite
+# Taste the Extraordinary - React Recipe App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium, responsive recipe application built with React, Vite, and modern CSS. Discover gourmet recipes, filter by difficulty, and search for your favorite dishes in a beautifully designed interface.
 
-Currently, two official plugins are available:
+![Project Preview](./src/assets/preview.png) *(Add a screenshot here)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🌟 Features
 
-## React Compiler
+-   **Modern UI/UX**: clean, glassmorphism-inspired design with smooth animations.
+-   **Recipe Discovery**: Browse a curated list of gourmet recipes.
+-   **Search Functionality**: Instantly find recipes by title.
+-   **Smart Filtering**: Filter recipes by difficulty level (Easy, Medium, Hard).
+-   **Responsive Design**: Fully optimized for desktop, tablet, and mobile devices.
+-   **Detailed Recipe Views**: View cooking time, calories, ingredients, and detailed instructions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+-   **Frontend Framework**: [React 19](https://react.dev/)
+-   **Build Tool**: [Vite](https://vitejs.dev/)
+-   **Routing**: [React Router 7](https://reactrouter.com/)
+-   **Icons**: [Lucide React](https://lucide.dev/)
+-   **Styling**: Modern CSS3 (Variables, Flexbox, Grid, Animations)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# recipe-site
+## 🚀 Getting Started
+
+### Prerequisites
+
+-   Node.js (v18 or higher)
+-   npm (v9 or higher)
+
+### Installation
+
+1.  **Clone the repository**
+    ```bash
+    git clone <repository-url>
+    cd cpanel-host-react
+    ```
+
+2.  **Install dependencies**
+    ```bash
+    npm install
+    ```
+
+3.  **Start the development server**
+    ```bash
+    npm run dev
+    ```
+    The app will be available at `http://localhost:5173`.
+
+## 📦 Build & Deployment
+
+To build the application for production:
+
+```bash
+npm run build
+```
+
+This command generates a `dist` folder containing the optimized production build.
+
+### Deploying to cPanel
+
+1.  Run `npm run build` locally.
+2.  Compress the contents of the `dist` folder into a `.zip` file.
+3.  Log in to your cPanel File Manager.
+4.  Navigate to `public_html` (or your subdomain folder).
+5.  Upload and extract the `.zip` file.
+6.  Ensure the `.htaccess` file handles React routing (rewrites all requests to `index.html`).
+
+**Example .htaccess:**
+```apache
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+```
+
+## 📂 Project Structure
+
+```
+cpanel-host-react/
+├── src/
+│   ├── components/   # Reusable UI components
+│   ├── data/         # Static data (recipes.js)
+│   ├── pages/        # Page components (Home, Recipes, RecipeDetail)
+│   ├── styles/       # Global styles
+│   ├── App.jsx       # Main application component
+│   └── main.jsx      # Entry point
+├── public/           # Static assets
+└── package.json      # Project dependencies and scripts
+```
+
+## 📄 License
+
+This project is licensed under the MIT License.
